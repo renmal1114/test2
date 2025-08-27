@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>結論・理由・具体例・結論再主張 ツール</title>
+  <style>
+    body { 
+      font-family: 'Segoe UI', 'Yu Gothic', sans-serif; 
+      max-width: 700px; 
+      margin: 30px auto; 
+      background-color: #f2f4f8;
+      color: #333;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center; 
+      color: #2c3e50;
+    }
+    label { 
+      font-weight: bold; 
+      display: block; 
+      margin-top: 20px; 
+      font-size: 16px;
+    }
+    textarea { 
+      width: 100%; 
+      height: 80px; 
+      margin-top: 5px; 
+      font-size: 14px; 
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+    button { 
+      padding: 10px 20px; 
+      margin: 15px 10px 0 0; 
+      border: none; 
+      border-radius: 8px; 
+      font-weight: bold;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    #countBtn { background-color: #2ecc71; } /* 緑 */
+    #joinBtn { background-color: #3498db; }  /* 青 */
+
+    .result { 
+      margin-top: 25px; 
+      padding: 15px; 
+      border-radius: 10px; 
+      border: 1px solid #ccc; 
+      background: #fff; 
+      white-space: pre-wrap; 
+      font-size: 15px;
+      line-height: 1.5;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+<body>
+  <h1>文字数カウント & 文章連結</h1>
+
+  <label>結論：</label>
+  <textarea id="conclusion" placeholder="ここに結論を入力"></textarea>
+
+  <label>理由：</label>
+  <textarea id="reason" placeholder="ここに理由を入力"></textarea>
+
+  <label>具体例：</label>
+  <textarea id="example" placeholder="ここに具体例を入力"></textarea>
+
+  <label>結論（再主張）：</label>
+  <textarea id="reconclusion" placeholder="ここに結論再主張を入力"></textarea>
+
+  <button id="countBtn" onclick="countAll()">文字数をカウント</button>
+  <button id="joinBtn" onclick="joinAll()">文章を連結</button>
+
+  <div class="result" id="output">ここに結果が表示されます</div>
+
+  <script>
+    function countAll() {
+      const text1 = document.getElementById('conclusion').value || "";
+      const text2 = document.getElementById('reason').value || "";
+      const text3 = document.getElementById('example').value || "";
+      const text4 = document.getElementById('reconclusion').value || "";
+
+      const len1 = text1.length;
+      const len2 = text2.length;
+      const len3 = text3.length;
+      const len4 = text4.length;
+      const total = len1 + len2 + len3 + len4;
+
+      const resultText =
+        `結論：${len1}文字\n` +
+        `理由：${len2}文字\n` +
+        `具体例：${len3}文字\n` +
+        `結論（再主張）：${len4}文字\n` +
+        `------------------------\n` +
+        `合計：${total}文字`;
+
+      document.getElementById('output').innerText = resultText;
+    }
+
+    function joinAll() {
+      const text1 = document.getElementById('conclusion').value || "";
+      const text2 = document.getElementById('reason').value || "";
+      const text3 = document.getElementById('example').value || "";
+      const text4 = document.getElementById('reconclusion').value || "";
+
+      const joinedText = [text1, text2, text3, text4]
+        .filter(t => t.trim() !== "")
+        .join("\n\n");
+
+      document.getElementById('output').innerText = 
+        joinedText === "" ? "文章が入力されていません" : joinedText;
+    }
+  </script>
+</body>
+</html>
